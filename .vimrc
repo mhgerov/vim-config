@@ -1,7 +1,24 @@
+set nocompatible
+
+" Pick the correct Vim config directory:
+" - Windows: ~/vimfiles
+" - Unix:    ~/.vim
+if has('win32') || has('win64')
+  set shellslash
+  let s:vimdir = expand('~/vimfiles')
+else
+  let s:vimdir = expand('~/.vim')
+endif
+
+" Vundle paths
+let s:vundle_dir = s:vimdir . '/bundle'
+let s:vundle_rtp = s:vundle_dir . '/Vundle.vim'
+
 filetype off
-set shellslash
-set rtp+=~/vimfiles/bundle/Vundle.vim
-call vundle#begin('~/vimfiles/bundle')
+execute 'set rtp+=' . s:vundle_rtp
+
+call vundle#begin(s:vundle_dir)
+
 " let Vundle manage Vundle, required
 Plugin 'VundleVim/Vundle.vim'
 
